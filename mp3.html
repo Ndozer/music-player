@@ -1,0 +1,50 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ndops Music</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/mp3.js"></script>
+</head>
+<body>
+<aside>
+  <h1>♫ Ndops<span> music</span></h1>
+  <nav aria-label="Library">
+    <button data-view="home">⌂ &nbsp; Discover</button>
+    <button data-view="likes">♡ &nbsp; Liked songs</button>
+    <button data-view="history">◷ &nbsp; Recently played</button>
+  </nav>
+  <div class="side-heading"><h2>Playlists</h2><button id="new-playlist" aria-label="Create playlist">＋</button></div>
+  <div id="playlists"></div>
+  <div class="account"><p>Saved on this device</p></div>
+</aside>
+<main>
+  <header>
+    <form id="search-form" autocomplete="off">
+      <input id="search" type="search" placeholder="Search songs, artists or paste a video link" aria-label="Search songs, artists or paste a video link" aria-controls="suggestions">
+      <button type="submit">Search</button><button id="add-link" type="button">Add video link</button>
+      <div id="suggestions" hidden></div>
+    </form>
+    <div id="search-history" aria-label="Search history"></div><a id="youtube-search" target="_blank" rel="noopener noreferrer" hidden>Search on YouTube ↗</a>
+  </header>
+  <p id="status" role="status"></p>
+  <section id="player-panel" hidden>
+    <div id="video"></div>
+    <div><p class="eyebrow">NOW PLAYING · YOUTUBE</p><h2 id="playing-title"></h2><p id="playing-artist"></p><a id="watch-link" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></div>
+  </section>
+  <section id="hero"><p class="eyebrow">YOUR MUSIC, YOUR WAY</p><h2>Find your next<br>favorite song.</h2><p>Explore music, collect your favorites and build your own playlists.</p><button id="discover">Explore new music →</button></section>
+  <div class="section-heading"><h2 id="view-title">Latest releases for you</h2><button id="refresh">Refresh</button></div>
+  <p id="view-caption"></p>
+  <div id="tracks"></div>
+  <div id="youtube-playlists"></div>
+</main>
+<dialog id="playlist-dialog"><form method="dialog"><h2>Create playlist</h2><input id="playlist-name" maxlength="80" required placeholder="Playlist name"><div class="dialog-actions"><button value="cancel" formnovalidate>Cancel</button><button value="create">Create</button></div></form></dialog>
+<dialog id="add-dialog"><form method="dialog"><h2>Add to playlist</h2><select id="playlist-select" required></select><div class="dialog-actions"><button value="cancel">Cancel</button><button value="add">Add song</button></div></form></dialog>
+<dialog id="link-dialog"><form method="dialog"><h2>Add a YouTube video link</h2><input id="link-url" type="url" required placeholder="YouTube video URL" aria-label="YouTube video URL"><input id="link-title" required maxlength="200" placeholder="Song title" aria-label="Song title"><input id="link-artist" maxlength="200" placeholder="Artist" aria-label="Artist"><div class="dialog-actions"><button value="cancel" formnovalidate>Cancel</button><button value="save">Save to liked songs</button></div></form></dialog>
+<input id="cover-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+</body>
+</html>
+
+
+
